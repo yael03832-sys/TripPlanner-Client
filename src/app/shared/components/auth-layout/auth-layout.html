@@ -1,0 +1,22 @@
+<main class="auth">
+  <section class="scene" aria-hidden="true">
+    <p class="brand">Trip Planner</p>
+    <h2 class="pitch">הטיול הבא שלך מחכה בחוץ</h2>
+    <svg class="landscape" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice">
+      <circle cx="470" cy="90" r="40" fill="#f2b33d" />
+      <path d="M0 210 C90 130 170 180 260 120 S430 90 600 170 V300 H0Z" fill="#2a7f8d" />
+      <path d="M0 250 C110 190 210 240 330 190 S520 180 600 215 V300 H0Z" fill="#1e6f7c" />
+      <path d="M0 285 C130 245 250 290 380 262 S540 255 600 270 V300 H0Z" fill="#0b3a47" />
+    </svg>
+  </section>
+
+  <section class="panel">
+    <div class="form-wrap">
+      <h1>{{ heading() }}</h1>
+      @if (subheading()) {
+        <p class="sub">{{ subheading() }}</p>
+      }
+      <ng-content />
+    </div>
+  </section>
+</main>

@@ -1,0 +1,48 @@
+<form class="filters" [formGroup]="form" (ngSubmit)="apply()">
+  <div class="field wide">
+    <label for="f-destination">יעד</label>
+    <input id="f-destination" class="input" type="search" formControlName="destination" placeholder="למשל: גליל" />
+  </div>
+
+  <div class="field">
+    <label for="f-from">מתאריך</label>
+    <input id="f-from" class="input" type="date" formControlName="fromDate" />
+  </div>
+  <div class="field">
+    <label for="f-to">עד תאריך</label>
+    <input id="f-to" class="input" type="date" formControlName="toDate" />
+  </div>
+
+  <div class="field">
+    <label for="f-min">מחיר מינימלי</label>
+    <input id="f-min" class="input" type="number" min="0" formControlName="minPrice" placeholder="₪" />
+  </div>
+  <div class="field">
+    <label for="f-max">מחיר מקסימלי</label>
+    <input id="f-max" class="input" type="number" min="0" formControlName="maxPrice" placeholder="₪" />
+  </div>
+
+  <div class="field">
+    <label for="f-sort">מיון לפי</label>
+    <select id="f-sort" class="input" formControlName="sortBy" (change)="apply()">
+      <option value="date">תאריך</option>
+      <option value="price">מחיר</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-dir">סדר</label>
+    <select id="f-dir" class="input" formControlName="sortDir" (change)="apply()">
+      <option value="asc">עולה</option>
+      <option value="desc">יורד</option>
+    </select>
+  </div>
+
+  <div class="buttons">
+    <button type="submit" class="btn btn-primary">סינון</button>
+    <button type="button" class="btn btn-ghost" (click)="reset()">ניקוי</button>
+  </div>
+
+  @if (rangeError()) {
+    <p class="alert range-error" role="alert">{{ rangeError() }}</p>
+  }
+</form>

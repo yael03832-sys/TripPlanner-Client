@@ -1,0 +1,24 @@
+<header class="top">
+  <div class="container bar">
+    <a class="brand" routerLink="/home/trips-all">Trip Planner</a>
+
+    <nav aria-label="ניווט ראשי">
+      <a routerLink="/home/trips-all" routerLinkActive="active">All Trips</a>
+      <a routerLink="/home/trips-my" routerLinkActive="active">My Trips</a>
+      <button type="button" (click)="logout()">Logout</button>
+    </nav>
+
+    <div class="who">
+      @if (isAdmin()) {
+        <span class="role">אדמין</span>
+      }
+      <span class="name">{{ user()?.name }}</span>
+      <span class="avatar" aria-hidden="true">{{ user()?.name?.charAt(0)?.toUpperCase() }}</span>
+    </div>
+  </div>
+  <div class="blaze" aria-hidden="true"></div>
+</header>
+
+<main class="container content">
+  <router-outlet />
+</main>

@@ -1,0 +1,25 @@
+<app-auth-layout heading="כניסה" subheading="ברוכים השבים. התחברו כדי לראות את הטיולים.">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="username">שם משתמש (username)</label>
+      <input id="username" class="input" formControlName="username" autocomplete="username" dir="ltr" />
+      <span class="field-error">{{ error('username') }}</span>
+    </div>
+
+    <div class="field">
+      <label for="password">סיסמה (password)</label>
+      <input id="password" class="input" type="password" formControlName="password" autocomplete="current-password" dir="ltr" />
+      <span class="field-error">{{ error('password') }}</span>
+    </div>
+
+    @if (errorText()) {
+      <p class="alert" role="alert">{{ errorText() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary btn-block submit" [disabled]="loading()">
+      {{ loading() ? 'נכנס...' : 'כניסה' }}
+    </button>
+  </form>
+
+  <p class="switch">עדיין אין לך חשבון? <a routerLink="/register">הרשמה</a></p>
+</app-auth-layout>

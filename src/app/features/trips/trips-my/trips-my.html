@@ -1,0 +1,43 @@
+<div class="page-head">
+  <div>
+    <h1>My Trips</h1>
+    <p>הטיולים שנרשמתם אליהם</p>
+  </div>
+</div>
+
+<app-trip-filters (filterChange)="onFilterChange($event)" />
+
+<section class="results" aria-live="polite">
+  @if (loading()) {
+    <div class="state"><div class="spinner" role="status" aria-label="טוען"></div></div>
+  } @else if (errorText()) {
+    <div class="state">
+      <h2>משהו השתבש</h2>
+      <p>{{ errorText() }}</p>
+      <button type="button" class="btn btn-primary" (click)="load()">נסו שוב</button>
+    </div>
+  } @else if (!hasAny()) {
+    <div class="state">
+      <h2>עוד לא נרשמתם לאף טיול</h2>
+      <p>בחרו טיול מהרשימה ולחצו על "הרשם" בעמוד הפרטים.</p>
+    </div>
+  } @else if (!filtered().length) {
+    <div class="state">
+      <h2>אין הרשמות שמתאימות לסינון</h2>
+      <p>נסו לשנות את הסינון, או לנקות אותו.</p>
+    </div>
+  } @else {
+    <ul class="trip-grid">
+      @for (card of visible(); track card.id) {
+        <li><app-trip-card [trip]="card" /></li>
+      }
+    </ul>
+
+    <div class="more">
+      <span>מוצגים {{ visible().length }} מתוך {{ filtered().length }} טיולים</span>
+      @if (visible().length < filtered().length) {
+        <button type="button" class="btn btn-ghost" (click)="showMore()">הצג עוד טיולים</button>
+      }
+    </div>
+  }
+</section>

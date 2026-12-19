@@ -1,0 +1,93 @@
+.top {
+  background: var(--sea-deep);
+  color: #fff;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.8rem;
+}
+
+.brand {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+nav a,
+nav button {
+  padding: 0.45rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #cfe3e6;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+nav a:hover,
+nav button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+nav a.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+nav :focus-visible,
+.brand:focus-visible {
+  outline-color: var(--sun);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.role {
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sea-deep);
+  font-weight: 700;
+}
+
+/* פס "סימון שביל" בתחתית הכותרת: לבן, ענבר, לבן, חוזר */
+.blaze {
+  height: 10px;
+  background: linear-gradient(#fff 0 33%, var(--sun) 33% 66%, #fff 66%);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 26px, transparent 26px 60px);
+  mask: repeating-linear-gradient(90deg, #000 0 26px, transparent 26px 60px);
+}
+
+.content {
+  padding-bottom: 2rem;
+}

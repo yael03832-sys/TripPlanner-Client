@@ -1,0 +1,11 @@
+@if (src() && !failed()) {
+  <img [src]="src()" [alt]="alt()" loading="lazy" (error)="failed.set(true)" />
+} @else {
+  <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" [attr.aria-label]="alt()">
+    <rect width="400" height="250" [attr.fill]="palette().sky" />
+    <circle cx="310" cy="72" r="26" [attr.fill]="palette().sun" />
+    <path d="M0 170 C60 120 120 140 190 110 S320 90 400 130 V250 H0Z" [attr.fill]="palette().far" />
+    <path d="M0 200 C80 150 150 190 230 160 S340 150 400 175 V250 H0Z" [attr.fill]="palette().mid" />
+    <path d="M0 232 C100 196 200 236 300 210 S380 206 400 216 V250 H0Z" [attr.fill]="palette().near" />
+  </svg>
+}

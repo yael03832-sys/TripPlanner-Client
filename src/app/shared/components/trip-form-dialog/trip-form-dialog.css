@@ -1,0 +1,84 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: start center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(18, 48, 58, 0.55);
+}
+
+.dialog {
+  width: min(640px, 100%);
+  margin-block: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgba(18, 48, 58, 0.35);
+}
+
+h2 {
+  margin-bottom: 1.1rem;
+  font-size: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.tags legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.tag-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.tag-option.on {
+  border-color: var(--sea);
+  background: var(--sea-tint);
+  color: var(--sea-deep);
+}
+
+.tag-option input {
+  accent-color: var(--sea-deep);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

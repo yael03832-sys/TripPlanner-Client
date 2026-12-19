@@ -1,0 +1,31 @@
+<app-auth-layout heading="הרשמה" subheading="יוצרים חשבון ומתחילים לתכנן.">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="username">שם משתמש (username)</label>
+      <input id="username" class="input" formControlName="username" autocomplete="username" dir="ltr" />
+      <span class="field-error">{{ usernameError() }}</span>
+    </div>
+
+    <div class="field">
+      <label for="password">סיסמה (password)</label>
+      <input id="password" class="input" type="password" formControlName="password" autocomplete="new-password" dir="ltr" />
+      <span class="field-error">{{ passwordError() }}</span>
+    </div>
+
+    <div class="field">
+      <label for="verify">אימות סיסמה (verify-password)</label>
+      <input id="verify" class="input" type="password" formControlName="verifyPassword" autocomplete="new-password" dir="ltr" />
+      <span class="field-error">{{ verifyError() }}</span>
+    </div>
+
+    @if (errorText()) {
+      <p class="alert" role="alert">{{ errorText() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary btn-block submit" [disabled]="loading()">
+      {{ loading() ? 'נרשם...' : 'הרשמה' }}
+    </button>
+  </form>
+
+  <p class="switch">כבר יש לך חשבון? <a routerLink="/login">כניסה</a></p>
+</app-auth-layout>

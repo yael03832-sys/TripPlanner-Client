@@ -1,0 +1,33 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(18, 48, 58, 0.55);
+}
+
+.dialog {
+  width: min(420px, 100%);
+  padding: 1.5rem;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgba(18, 48, 58, 0.35);
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}

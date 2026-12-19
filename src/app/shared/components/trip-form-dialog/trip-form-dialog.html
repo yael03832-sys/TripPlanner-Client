@@ -1,0 +1,72 @@
+<div class="backdrop" (click)="closed.emit()">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="trip-form-title" (click)="$event.stopPropagation()">
+    <h2 id="trip-form-title">{{ isEdit() ? 'עריכת טיול' : 'הוספת טיול חדש' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="grid">
+        <div class="field wide">
+          <label for="t-name">שם הטיול</label>
+          <input id="t-name" class="input" formControlName="name" />
+          <span class="field-error">{{ error('name') }}</span>
+        </div>
+
+        <div class="field">
+          <label for="t-destination">יעד</label>
+          <input id="t-destination" class="input" formControlName="destination" />
+          <span class="field-error">{{ error('destination') }}</span>
+        </div>
+
+        <div class="field">
+          <label for="t-date">תאריך</label>
+          <input id="t-date" class="input" type="date" [min]="minDate" formControlName="date" />
+          <span class="field-error">{{ error('date') }}</span>
+        </div>
+
+        <div class="field">
+          <label for="t-price">מחיר לאדם (₪)</label>
+          <input id="t-price" class="input" type="number" step="0.01" formControlName="price" />
+          <span class="field-error">{{ error('price') }}</span>
+        </div>
+
+        <div class="field">
+          <label for="t-max">מספר מקומות</label>
+          <input id="t-max" class="input" type="number" step="1" formControlName="maxPeople" />
+          <span class="field-error">{{ error('maxPeople') }}</span>
+        </div>
+
+        <div class="field wide">
+          <label for="t-image">כתובת תמונה (לא חובה)</label>
+          <input id="t-image" class="input" type="url" dir="ltr" placeholder="https://..." formControlName="imageUrl" />
+          <span class="field-error">{{ error('imageUrl') }}</span>
+        </div>
+
+        <div class="field wide">
+          <label for="t-description">תיאור</label>
+          <textarea id="t-description" class="input" formControlName="description"></textarea>
+          <span class="field-error">{{ error('description') }}</span>
+        </div>
+
+        <fieldset class="wide tags">
+          <legend>תגיות</legend>
+          @for (tag of allTags; track tag.id) {
+            <label class="tag-option" [class.on]="selectedTags().includes(tag.id)">
+              <input type="checkbox" [checked]="selectedTags().includes(tag.id)" (change)="toggleTag(tag.id)" />
+              {{ tag.name }}
+            </label>
+          }
+        </fieldset>
+      </div>
+
+      @if (serverError()) {
+        <p class="alert" role="alert">{{ serverError() }}</p>
+      }
+
+      <div class="buttons">
+        <button type="button" class="btn btn-ghost" [disabled]="saving()" (click)="closed.emit()">ביטול</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'שומר...' : isEdit() ? 'שמירת שינויים' : 'הוספת הטיול' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

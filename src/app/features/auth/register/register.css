@@ -1,0 +1,24 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.submit {
+  margin-top: 0.75rem;
+}
+
+.alert {
+  margin-top: 0.25rem;
+}
+
+.switch {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.switch a {
+  color: var(--sea-deep);
+  font-weight: 700;
+}

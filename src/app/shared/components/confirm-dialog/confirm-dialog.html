@@ -1,0 +1,18 @@
+<div class="backdrop" (click)="cancelled.emit()">
+  <div
+    class="dialog"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-title"
+    (click)="$event.stopPropagation()"
+  >
+    <h2 id="confirm-title">{{ title() }}</h2>
+    @if (message()) {
+      <p>{{ message() }}</p>
+    }
+    <div class="buttons">
+      <button #cancelButton type="button" class="btn btn-ghost" [disabled]="busy()" (click)="cancelled.emit()">ביטול</button>
+      <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="confirmed.emit()">אישור</button>
+    </div>
+  </div>
+</div>

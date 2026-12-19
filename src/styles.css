@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Trip Planner - עיצוב גלובלי
+   כאן: צבעים, טיפוגרפיה, כפתורים, שדות טופס ורכיבים כלליים.
+   עיצוב ספציפי לכל קומפוננטה נמצא בקובץ ה-css שלה.
+   ========================================================================== */
+
+:root {
+  /* צבעים: ים וחול. כחול-ים עמוק הוא הצבע הראשי, ענבר הוא הדגש היחיד */
+  --ink: #12303a;
+  --ink-soft: #52686f;
+  --sea: #1e6f7c;
+  --sea-deep: #0f4c5c;
+  --sea-tint: #e3eff1;
+  --paper: #f3f6f5;
+  --surface: #ffffff;
+  --line: #d6e1e1;
+  --sun: #f2b33d;
+  --sun-deep: #e0a02b;
+  --moss: #2f7a4b;
+  --moss-tint: #e4f2e9;
+  --danger: #b3392f;
+  --danger-tint: #fbeae8;
+
+  /* טיפוגרפיה */
+  --font-display: 'Secular One', 'Heebo', system-ui, sans-serif;
+  --font-body: 'Heebo', 'Segoe UI', system-ui, sans-serif;
+
+  /* פינות מעוגלות: קטן לשדות, בינוני לכפתורים, גדול לכרטיסים */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sea);
+  outline-offset: 2px;
+}
+
+/* ---------- פריסה ---------- */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 2rem 1.25rem;
+}
+
+.page-head h1 {
+  font-size: 2rem;
+}
+
+.page-head p {
+  color: var(--ink-soft);
+}
+
+/* ---------- כפתורים ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-md);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--sea-deep);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--sea);
+}
+
+.btn-sun {
+  background: var(--sun);
+  color: var(--ink);
+}
+.btn-sun:hover:not(:disabled) {
+  background: var(--sun-deep);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--sea-deep);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--sea-tint);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #94281f;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- שדות טופס ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field > label {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.input:focus {
+  border-color: var(--sea);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 111, 124, 0.18);
+}
+
+.input.ng-invalid.ng-touched {
+  border-color: var(--danger);
+}
+
+textarea.input {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.field-error {
+  min-height: 1.3em;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+/* ---------- הודעות ומצבים ---------- */
+.alert {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--r-sm);
+  border-inline-start: 4px solid var(--danger);
+  background: var(--danger-tint);
+  color: #7d231c;
+  font-size: 0.95rem;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3.5rem 1rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.state h2 {
+  color: var(--ink);
+  font-size: 1.35rem;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--sea-tint);
+  border-top-color: var(--sea);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sea-tint);
+  color: var(--sea-deep);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ---------- רשת כרטיסי טיולים ---------- */
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 2rem 3rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  .spinner {
+    animation-duration: 2.5s;
+  }
+}

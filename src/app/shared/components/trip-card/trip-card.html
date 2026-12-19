@@ -1,0 +1,66 @@
+<article class="card" [class.past]="trip().isPast">
+  <a class="media" [routerLink]="['/home/details-trip', trip().id]" tabindex="-1" aria-hidden="true">
+    <app-trip-image [src]="trip().imageUrl" [seed]="trip().id" [alt]="trip().name" />
+    <div class="stamp">
+      <span class="day">{{ dayOf(trip().date) }}</span>
+      <span class="month">{{ monthOf(trip().date) }}</span>
+    </div>
+    @if (trip().isPast) {
+      <span class="past-flag">התקיים</span>
+    }
+  </a>
+
+  <div class="body">
+    <h3 class="name">{{ trip().name }}</h3>
+
+    <p class="destination">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+      {{ trip().destination }}
+    </p>
+
+    @if (trip().tags.length) {
+      <ul class="tags">
+        @for (tag of trip().tags; track tag) {
+          <li class="chip">{{ tag }}</li>
+        }
+      </ul>
+    }
+
+    <p class="price">
+      <strong>₪{{ trip().price | number: '1.0-2' }}</strong>
+      <span>לאדם</span>
+    </p>
+
+    @if (trip().people) {
+      <p class="people">רשום/ה ל-{{ trip().people }} {{ trip().people === 1 ? 'אדם' : 'אנשים' }}</p>
+    }
+  </div>
+
+  <footer class="actions">
+    <a class="btn btn-primary btn-sm view" [routerLink]="['/home/details-trip', trip().id]">צפייה בטיול</a>
+
+    @if (manageable()) {
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm"
+        [disabled]="locked()"
+        [title]="locked() ? 'אי אפשר לערוך טיול שיש לו נרשמים' : 'עריכת הטיול'"
+        (click)="edit.emit()"
+      >
+        עריכה
+      </button>
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm del"
+        [disabled]="locked()"
+        [title]="locked() ? 'אי אפשר למחוק טיול שיש לו נרשמים' : 'מחיקת הטיול'"
+        (click)="remove.emit()"
+      >
+        מחיקה
+      </button>
+    }
+  </footer>
+</article>

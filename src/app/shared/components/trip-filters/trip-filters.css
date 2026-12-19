@@ -1,0 +1,29 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.range-error {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  .wide {
+    grid-column: auto;
+  }
+}

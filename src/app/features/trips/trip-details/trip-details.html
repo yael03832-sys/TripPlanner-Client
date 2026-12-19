@@ -1,0 +1,107 @@
+<button type="button" class="back" (click)="location.back()">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M9 6l6 6-6 6" />
+  </svg>
+  חזרה
+</button>
+
+@if (loading()) {
+  <div class="state"><div class="spinner" role="status" aria-label="טוען"></div></div>
+} @else if (errorText()) {
+  <div class="state">
+    <h2>הטיול לא נטען</h2>
+    <p>{{ errorText() }}</p>
+    <button type="button" class="btn btn-primary" (click)="location.back()">חזרה לרשימה</button>
+  </div>
+} @else if (trip(); as t) {
+  <article class="details">
+    <div class="media" [class.past]="t.isPast">
+      <app-trip-image [src]="t.imageUrl" [seed]="t.id" [alt]="t.name" />
+      <div class="stamp">
+        <span class="day">{{ dayOf(t.date) }}</span>
+        <span class="month">{{ monthOf(t.date) }}</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>{{ t.name }}</h1>
+
+      @if (t.tags.length) {
+        <ul class="tags">
+          @for (tag of t.tags; track tag) {
+            <li class="chip">{{ tag }}</li>
+          }
+        </ul>
+      }
+
+      <dl class="facts">
+        <div>
+          <dt>יעד</dt>
+          <dd>{{ t.destination }}</dd>
+        </div>
+        <div>
+          <dt>תאריך</dt>
+          <dd>{{ t.date | date: 'dd/MM/yyyy' }}</dd>
+        </div>
+        <div>
+          <dt>מחיר</dt>
+          <dd>₪{{ t.price | number: '1.0-2' }} לאדם</dd>
+        </div>
+        <div>
+          <dt>רשומים לטיול</dt>
+          <dd>{{ t.registeredPeople }} מתוך {{ t.maxPeople }}</dd>
+        </div>
+      </dl>
+
+      @if (t.description) {
+        <p class="description">{{ t.description }}</p>
+      }
+
+      <section class="booking" aria-labelledby="booking-title">
+        <h2 id="booking-title">הרשמה לטיול</h2>
+
+        @if (myBooking(); as booking) {
+          <p class="status ok">
+            אתם רשומים לטיול: {{ booking.people }} {{ booking.people === 1 ? 'אדם' : 'אנשים' }}, בסך הכול
+            ₪{{ booking.totalPrice | number: '1.0-2' }}.
+          </p>
+          @if (actionError()) {
+            <p class="alert" role="alert">{{ actionError() }}</p>
+          }
+          <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="cancelRegistration()">
+            {{ busy() ? 'מבטל...' : 'בטל הרשמה' }}
+          </button>
+        } @else if (t.isPast) {
+          <p class="status">הטיול כבר התקיים, ולכן אי אפשר להירשם אליו.</p>
+        } @else if (t.availableSeats <= 0) {
+          <p class="status">הטיול מלא, אין מקומות פנויים.</p>
+        } @else {
+          <form class="register" (ngSubmit)="register()" novalidate>
+            <div class="field">
+              <label for="people">מספר אנשים להרשמה</label>
+              <input
+                id="people"
+                class="input"
+                type="number"
+                min="1"
+                [max]="maxToRegister()"
+                step="1"
+                [formControl]="people"
+              />
+              <span class="field-error">{{ peopleError() }}</span>
+            </div>
+            <button type="submit" class="btn btn-sun" [disabled]="busy()">
+              {{ busy() ? 'נרשם...' : 'הרשם' }}
+            </button>
+          </form>
+          <p class="hint">
+            נשארו {{ t.availableSeats }} מקומות. סה"כ לתשלום: <strong>₪{{ total() | number: '1.0-2' }}</strong>
+          </p>
+          @if (actionError()) {
+            <p class="alert" role="alert">{{ actionError() }}</p>
+          }
+        }
+      </section>
+    </div>
+  </article>
+}

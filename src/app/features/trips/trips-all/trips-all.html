@@ -1,0 +1,68 @@
+<div class="page-head">
+  <div>
+    <h1>All Trips</h1>
+    <p>כל הטיולים הזמינים במערכת</p>
+  </div>
+  @if (isAdmin()) {
+    <button type="button" class="btn btn-sun" (click)="openAdd()">+ הוספת טיול</button>
+  }
+</div>
+
+<app-trip-filters (filterChange)="onFilterChange($event)" />
+
+<section class="results" aria-live="polite">
+  @if (errorText()) {
+    <div class="state">
+      <h2>משהו השתבש</h2>
+      <p>{{ errorText() }}</p>
+      <button type="button" class="btn btn-primary" (click)="trips().length ? loadMore() : reload()">נסו שוב</button>
+    </div>
+  }
+
+  @if (cards().length) {
+    <ul class="trip-grid">
+      @for (card of cards(); track card.id; let i = $index) {
+        <li>
+          <app-trip-card
+            [trip]="card"
+            [manageable]="isAdmin()"
+            [locked]="trips()[i].registeredPeople > 0"
+            (edit)="openEdit(trips()[i])"
+            (remove)="tripToDelete.set(trips()[i])"
+          />
+        </li>
+      }
+    </ul>
+  }
+
+  @if (loading()) {
+    <div class="state"><div class="spinner" role="status" aria-label="טוען"></div></div>
+  } @else if (!errorText() && !cards().length) {
+    <div class="state">
+      <h2>לא נמצאו טיולים</h2>
+      <p>נסו לשנות את הסינון, או לנקות אותו.</p>
+    </div>
+  }
+
+  @if (cards().length) {
+    <div class="more">
+      <span>מוצגים {{ cards().length }} מתוך {{ totalCount() }} טיולים</span>
+      @if (hasMore() && !loading()) {
+        <button type="button" class="btn btn-ghost" (click)="loadMore()">הצג עוד טיולים</button>
+      }
+    </div>
+  }
+</section>
+
+@if (formOpen()) {
+  <app-trip-form-dialog [trip]="editingTrip()" (saved)="onSaved()" (closed)="formOpen.set(false)" />
+}
+
+@if (tripToDelete()) {
+  <app-confirm-dialog
+    [message]="deleteMessage()"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="tripToDelete.set(null)"
+  />
+}
